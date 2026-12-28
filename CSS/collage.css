@@ -1,0 +1,403 @@
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+#collage-conteiner {
+
+    width: min(1200px, 92%);
+
+    margin: 0 auto;
+
+    padding: var(--spacing-2xl) 0;
+
+}
+
+.collage-encabezado {
+
+    text-align: center;
+
+    margin-bottom: var(--spacing-xl);
+
+}
+
+.collage-encabezado h2 {
+
+    font-family: var(--font-secondary);
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+
+    color: var(--color-primary);
+
+    font-weight: 500;
+
+}
+
+.collage-encabezado span {
+
+    display: block;
+
+    margin-bottom: var(--spacing-sm);
+
+    color: var(--color-primary-light);
+
+    font-size: var(--font-size-xs);
+
+    letter-spacing: 0.2em;
+
+}
+
+
+/* ==========================================
+   MASONRY
+========================================== */
+
+.collage-grid {
+
+    columns: 3;
+
+    column-gap: var(--collage-gap);
+
+}
+
+.collage-card {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    margin-bottom: var(--collage-gap);
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-background-secondary);
+
+    box-shadow: var(--shadow-soft);
+
+    break-inside: avoid;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity var(--transition-smooth),
+        transform var(--transition-smooth),
+        box-shadow var(--transition-normal);
+
+}
+
+.collage-card.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+.collage-card img {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    transition: transform var(--transition-smooth);
+
+}
+
+.collage-card:hover {
+
+    box-shadow: var(--shadow-medium);
+
+}
+
+.collage-card:hover img {
+
+    transform: scale(1.045);
+
+}
+
+
+/* ==========================================
+   OVERLAY
+========================================== */
+
+.collage-card-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: rgba(51, 43, 43, 0.2);
+
+    color: var(--color-white);
+
+    font-size: 2rem;
+
+    opacity: 0;
+
+    transition: opacity var(--transition-normal);
+
+}
+
+.collage-card:hover .collage-card-overlay {
+
+    opacity: 1;
+
+}
+
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.imagen-modal {
+
+    position: fixed;
+
+    width: min(900px, 92%);
+
+    max-width: none;
+
+    max-height: 88vh;
+
+    margin: auto;
+
+    padding: 0;
+
+    overflow: visible;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-white);
+
+    color: var(--color-text);
+
+    box-shadow: var(--shadow-medium);
+
+}
+
+.imagen-modal::backdrop {
+
+    background: rgba(35, 25, 29, 0.7);
+
+    backdrop-filter: blur(5px);
+
+}
+
+.imagen-modal[open] {
+
+    animation: modal-entrada 350ms ease both;
+
+}
+
+.modal-contenido {
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    max-height: 88vh;
+
+    overflow: hidden;
+
+    border-radius: inherit;
+
+}
+
+.modal-imagen-contenedor {
+
+    min-height: 350px;
+
+    background: var(--color-background-secondary);
+
+}
+
+.modal-imagen-contenedor img {
+
+    width: 100%;
+
+    height: 100%;
+
+    max-height: 88vh;
+
+    object-fit: cover;
+
+}
+
+.modal-informacion {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: var(--spacing-lg);
+
+    padding: var(--spacing-xl);
+
+    overflow-y: auto;
+
+}
+
+.modal-metadatos {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--spacing-xs);
+
+    color: var(--color-primary-light);
+
+    font-size: var(--font-size-sm);
+
+}
+
+.modal-informacion > p {
+
+    font-family: var(--font-secondary);
+
+    font-size: 1.5rem;
+
+    line-height: 1.5;
+
+}
+
+.modal-plus {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-md);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-background);
+
+}
+
+.modal-plus > span {
+
+    font-size: 1.5rem;
+
+}
+
+.modal-plus h3 {
+
+    margin-bottom: var(--spacing-xs);
+
+    color: var(--color-primary);
+
+    font-family: var(--font-secondary);
+
+    font-size: 1.4rem;
+
+}
+
+.modal-plus p {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   BOTÓN CERRAR
+========================================== */
+
+.modal-cerrar {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 12px;
+
+    z-index: 2;
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    border-radius: var(--radius-full);
+
+    background: var(--color-white);
+
+    color: var(--color-primary);
+
+    font-size: 1.7rem;
+
+    box-shadow: var(--shadow-soft);
+
+}
+
+
+/* ==========================================
+   ANIMACIÓN
+========================================== */
+
+@keyframes modal-entrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* =========================================
+   TRANSICIÓN DE ENTRADA DEL COLLAGE
+========================================= */
+
+.collage-encabezado {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+
+    transition:
+        opacity 900ms ease,
+        transform 900ms ease,
+        filter 900ms ease;
+}
+
+.collage-encabezado.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}

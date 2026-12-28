@@ -1,0 +1,334 @@
+
+/* ==========================================
+   1. CONTENEDOR PRINCIPAL
+========================================== */
+
+.inicio {
+
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    padding: var(--spacing-xl) 0;
+
+    background-color: var(--color-background);
+
+}
+
+
+/* ==========================================
+   2. CONTENIDO CENTRAL
+========================================== */
+
+.inicio-contenido {
+
+    position: relative;
+    z-index: var(--z-content);
+
+    width: min(90%, 850px);
+
+    text-align: center;
+
+    margin-bottom: var(--spacing-xl);
+
+}
+
+.inicio-etiqueta {
+
+    display: block;
+
+    margin-bottom: var(--spacing-md);
+
+    color: var(--color-primary-light);
+
+    font-size: var(--font-size-xs);
+
+    font-weight: 600;
+
+    letter-spacing: 0.25em;
+
+}
+
+.inicio-contenido h1 {
+
+    color: var(--color-primary);
+
+    font-family: var(--font-secondary);
+
+    font-size: clamp(3rem, 7vw, 6rem);
+
+    font-weight: 500;
+
+    line-height: 1.05;
+
+}
+
+.inicio-contenido h2 {
+
+    margin-top: var(--spacing-md);
+
+    color: var(--color-text-secondary);
+
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.04em;
+
+}
+
+
+/* ==========================================
+   3. SEPARADOR
+========================================== */
+
+.inicio-separador {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--spacing-sm);
+
+    margin-top: var(--spacing-lg);
+
+    color: var(--color-accent);
+
+    font-size: 1.3rem;
+
+}
+
+.inicio-separador span:not(:nth-child(2)) {
+
+    width: 55px;
+    height: 1px;
+
+    background-color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   4. SLIDER
+========================================== */
+
+.slider {
+
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: var(--spacing-sm) 0;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+
+}
+
+.slider-grupo {
+
+    display: flex;
+
+    width: max-content;
+
+    animation: slider-infinito
+        var(--slider-duration, 35s)
+        linear
+        infinite;
+
+    will-change: transform;
+
+}
+
+.slider-secuencia {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    gap: var(--spacing-md);
+
+    padding-right: var(--spacing-md);
+
+}
+
+.slider-item {
+
+    flex: 0 0 auto;
+
+    width: clamp(500px, 80vw, 500px);
+
+    height: clamp(500px, 80vw, 600px);
+
+    overflow: hidden;
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-soft);
+
+    background-color: var(--color-background-secondary);
+
+}
+
+.slider-item img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform var(--transition-smooth);
+
+}
+
+.slider-item:hover img {
+
+    transform: scale(1.06);
+
+}
+
+
+/* ==========================================
+   5. PAUSA DEL SLIDER
+========================================== */
+
+.slider-pausado {
+
+    animation-play-state: paused;
+
+}
+
+
+/* ==========================================
+   6. INDICACIÓN DE SCROLL
+========================================== */
+
+.inicio-scroll {
+
+    position: absolute;
+
+    bottom: var(--spacing-lg);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: var(--spacing-xs);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-xs);
+
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    white-space: nowrap;
+
+    z-index: var(--z-content);
+
+}
+
+.scroll-icon {
+
+    font-size: 1.5rem;
+
+    animation: movimiento-scroll 1.5s ease-in-out infinite;
+
+}
+
+.slider-item {
+    overflow: hidden;
+}
+
+.slider-item img {
+    transition: transform 700ms ease;
+}
+
+.slider-item:hover img {
+    transform: scale(1.07);
+}
+
+/* =========================================
+   INFORMACIÓN DE LAS FOTOGRAFÍAS
+========================================= */
+
+.slider-item {
+    position: relative;
+    cursor: pointer;
+}
+
+.slider-info {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+
+    padding: 20px;
+
+    color: var(--color-white);
+    background: linear-gradient(
+        to top,
+        rgba(30, 20, 25, .90),
+        rgba(30, 20, 25, .05)
+    );
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    transition:
+        opacity 350ms ease,
+        transform 350ms ease;
+
+    pointer-events: none;
+}
+
+.slider-item:hover .slider-info,
+.slider-item.info-fija .slider-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slider-info h3 {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: var(--font-size-lg);
+}
+
+.slider-info-datos {
+    font-size: var(--font-size-xs);
+    opacity: .8;
+}
+
+.slider-info p {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}

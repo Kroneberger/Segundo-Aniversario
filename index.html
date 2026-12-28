@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F3ED">
+    <title>Feliz segundo aniversario ❤️</title>
+    <link rel="stylesheet" href="CSS/variables.css">
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/inicio.css">
+    <link rel="stylesheet" href="CSS/collage.css">
+    <link rel="stylesheet" href="CSS/interacciones.css">
+    <link rel="stylesheet" href="CSS/animaciones.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+    <div id="contenido-total">
+        <!-- INICIO -->
+        
+        <header id="inicio" class="inicio">
+            <!-- FONDO DECORATIVO -->
+            <div class="inicio-decoraciones" aria-hidden="true">
+                <span class="decoracion decoracion-1">♡</span>
+                <span class="decoracion decoracion-2">✧</span>
+                <span class="decoracion decoracion-3">♡</span>
+                <span class="decoracion decoracion-4">✦</span>
+                <span class="decoracion decoracion-5">♡</span>
+                <span class="decoracion decoracion-6">✧</span>
+            </div>
+            <!-- CONTENIDO CENTRAL -->
+            <div class="inicio-contenido">
+                <span class="inicio-etiqueta">
+                    UN AÑO MAS COMPARTIENDO CON MI REINAAA
+                </span>
+                <h1 id="inicio-titulo">
+                    Feliz segundo aniversario
+                </h1>
+                <h2 id="inicio-subtitulo">
+                    Dos años de momentos inolvidables.
+                </h2>
+                <div class="inicio-separador">
+                    <span></span>
+                    <span>♡</span>
+                    <span></span>
+                </div>
+            </div>
+            <!-- SLIDER -->
+            <div id="slider" class="slider">
+                <div id="slider-grupo" class="slider-grupo">
+                    <!-- Las imágenes se generan mediante JavaScript -->
+                </div>
+            </div>
+            <!-- INDICACIÓN PARA BAJAR -->
+            <a href="#collage-conteiner" class="inicio-scroll">
+                <span>COLLAGE DE FOTOS</span>
+                <span class="scroll-icon">↓</span>
+            </a>
+        </header>
+        <!-- CONTENIDO PRINCIPAL -->
+        <main>
+            <!-- CONTROL DE PRIVACIDAD -->
+            <section id="control-conteiner">
+                <p>Configuración de la página</p>
+            </section>
+            <!-- FRASES -->
+            <section id="frases-conteiner">
+                <p>Frases y mensajes especiales</p>
+            </section>
+            <!-- COLLAGE -->
+            <section id="collage-conteiner">
+                <div class="collage-encabezado">
+                    <span>OUR MEMORIES</span>
+                    <h2>Fotitos de estos dos lindos añoos</h2>
+                </div>
+                <div id="collage-grid" class="collage-grid">
+                    <!-- Las fotografías se generan desde JavaScript -->
+                </div>
+                <!-- MODAL DE FOTOGRAFÍA -->
+                <dialog id="imagen-modal" class="imagen-modal">
+                    <button class="modal-cerrar" type="button" aria-label="Cerrar">
+                        ×
+                    </button>
+                    <div class="modal-contenido">
+                        <div class="modal-imagen-contenedor">
+                            <img id="modal-imagen" src="" alt="">
+                        </div>
+                        <div class="modal-informacion">
+                            <div class="modal-metadatos">
+                                <span id="modal-lugar"></span>
+                                <span id="modal-fecha"></span>
+                            </div>
+                            <p id="modal-contexto"></p>
+                            <div class="modal-plus">
+                                <span id="modal-plus-emoji"></span>
+                                <div>
+                                    <h3 id="modal-plus-titulo"></h3>
+                                    <p id="modal-plus-descripcion"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </dialog>
+
+
+            </section>
+
+        </main>
+
+
+        <!-- SORPRESA FINAL -->
+        <section id="sorpresa-conteiner">
+
+            <h2>Y todavía nos quedan muchos recuerdos por crear...</h2>
+
+        </section>
+
+
+        <!-- NOTAS DE DESARROLLO -->
+        <!-- Esta sección se eliminará cuando terminemos el proyecto -->
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="javascript/main.js"></script>
+
+</body>
+
+</html>

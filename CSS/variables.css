@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --fuente-principal: "Montserrat";
+    --fondo-principal: #dde;
+    --fondo: #edd;
+    --fondo-inicio: #eba;
+}
+
+
+/* ==========================================
+   1. COLORES
+========================================== */
+
+:root {
+
+    --color-background: #F8F3ED;
+    --color-background-secondary: #EFE5DC;
+
+    --color-primary: #6B3445;
+    --color-primary-light: #A34E61;
+
+    --color-accent: #D9A5A5;
+    --color-accent-light: #F0D9D7;
+
+    --color-text: #332B2B;
+    --color-text-secondary: #817475;
+
+    --color-white: #FFFFFF;
+    --color-border: #E7DAD3;
+
+
+/* ==========================================
+   2. TIPOGRAFÍA
+========================================== */
+
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Cormorant Garamond', serif;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 2rem;
+    --font-size-2xl: 3rem;
+
+
+/* ==========================================
+   3. ESPACIADOS
+========================================== */
+
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 4rem;
+    --spacing-2xl: 6rem;
+
+
+/* ==========================================
+   4. DIMENSIONES
+========================================== */
+
+    --container-width: 1200px;
+
+    --header-height: 100vh;
+
+    --collage-gap: 1rem;
+
+    --collage-padding: 1.25rem;
+
+
+/* ==========================================
+   5. BORDES
+========================================== */
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 50%;
+
+
+/* ==========================================
+   6. SOMBRAS
+========================================== */
+
+    --shadow-soft:
+        0 8px 25px rgba(51, 43, 43, 0.08);
+
+    --shadow-medium:
+        0 12px 35px rgba(51, 43, 43, 0.13);
+
+
+/* ==========================================
+   7. TRANSICIONES
+========================================== */
+
+    --transition-fast: 200ms ease;
+
+    --transition-normal: 400ms ease;
+
+    --transition-smooth:
+        700ms cubic-bezier(.2, .8, .2, 1);
+
+
+/* ==========================================
+   8. CAPAS
+========================================== */
+
+    --z-content: 1;
+    --z-overlay: 10;
+    --z-modal: 100;
+    --z-notification: 200;
+
+}
