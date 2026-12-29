@@ -17,7 +17,7 @@ export const IMAGENES = [
     },
     {
         id: 3,
-        url: "../assets/fotos/Cumple-Viole-Ramiro.jpg",
+        url: "/assets/fotos/Cumple-Viole-Ramiro.jpg",
         lugar: "Tu casa",
         fecha: "16/02/2025",
         contexto: "En el 15 de Violetaa",
@@ -25,7 +25,7 @@ export const IMAGENES = [
     },
     {
         id: 4,
-        url: "../assets/fotos/Beso-Cachete.jpg",
+        url: "./assets/fotos/Beso-Cachete.jpg",
         lugar: "En tu casaa",
         fecha: "18/02/2025",
         contexto: "",
@@ -41,7 +41,7 @@ export const IMAGENES = [
     },
     {
         id: 6,
-        url: "../assets/fotos/Tomando-Cafe.jpg",
+        url: "assets/fotos/Tomando-Cafe.jpg",
         lugar: "En el comedor mi casaa",
         fecha: "20/02/2025",
         contexto: "La foto la saque con la camara y despues con el celu",
@@ -49,7 +49,7 @@ export const IMAGENES = [
     },
     {
         id: 7,
-        url: "../assets/fotos/Maquillando-Cande.jpg",
+        url: "assets/fotos/Maquillando-Cande.jpg",
         lugar: "En tu casaa",
         fecha: "02/03/2025",
         contexto: "Te estaba maquillando para el carnaval",
