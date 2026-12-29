@@ -2,182 +2,131 @@
 /* ==========================================
    ENTRADA GENERAL
 ========================================== */
-
 .inicio {
     animation: revelar-fondo 1.2s ease both;
 }
-
-
 /* ==========================================
    TEXTO
 ========================================== */
-
 .inicio-etiqueta {
     opacity: 0;
     animation: aparecer-arriba 800ms ease 300ms both;
 }
-
 .inicio-contenido h1 {
     opacity: 0;
     animation: aparecer-arriba 1100ms ease 500ms both;
 }
-
 .inicio-contenido h2 {
     opacity: 0;
     animation: aparecer-arriba 900ms ease 800ms both;
 }
-
 .inicio-separador {
     opacity: 0;
     animation: aparecer-escala 800ms ease 1100ms both;
 }
-
-
 /* ==========================================
    SLIDER
 ========================================== */
-
 .slider {
     opacity: 0;
-
     clip-path: inset(0 50% 0 50%);
-
     animation: revelar-slider 1400ms
         cubic-bezier(.2, .8, .2, 1) 1000ms both;
 }
 
-
 /* ==========================================
    DECORACIONES
 ========================================== */
-
 .inicio-decoraciones {
     animation: aparecer 1800ms ease 300ms both;
 }
 
-
 /* ==========================================
    SCROLL
 ========================================== */
-
 .inicio-scroll {
     opacity: 0;
-
     animation: aparecer-abajo 900ms ease 1800ms both;
 }
-
-
 /* ==========================================
    KEYFRAMES
 ========================================== */
-
 @keyframes revelar-fondo {
-
     from {
         opacity: 0;
     }
-
     to {
         opacity: 1;
     }
-
 }
-
 
 @keyframes aparecer {
-
     from {
         opacity: 0;
     }
-
     to {
         opacity: 1;
     }
-
 }
 
-
 @keyframes aparecer-arriba {
-
     from {
         opacity: 0;
         transform: translateY(35px);
         filter: blur(5px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
         filter: blur(0);
     }
-
 }
-
-
 @keyframes aparecer-escala {
-
     from {
         opacity: 0;
         transform: scale(.7);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
     }
-
 }
 
-
 @keyframes revelar-slider {
-
     from {
         opacity: 0;
         clip-path: inset(0 50% 0 50%);
         transform: translateY(25px);
     }
-
     to {
         opacity: 1;
         clip-path: inset(0 0 0 0);
         transform: translateY(0);
     }
-
 }
-
-
 @keyframes aparecer-abajo {
-
     from {
         opacity: 0;
         transform: translate(-50%, 20px);
     }
-
     to {
         opacity: 1;
         transform: translate(-50%, 0);
     }
-
 }
-
-
 @keyframes flotar {
-
     0%, 100% {
         transform: translateY(0) rotate(0deg);
     }
-
     50% {
         transform: translateY(-18px) rotate(12deg);
     }
-
 }
 
 @keyframes slider-infinito {
     from {
         transform: translateX(0);
     }
-
     to {
         transform: translateX(-50%);
     }

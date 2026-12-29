@@ -6,123 +6,16 @@
 @media (max-width: 900px) {
 
     .inicio-contenido {
-
         width: 90%;
-
-        margin-bottom: var(--spacing-lg);
-
     }
 
-    .slider-item {
-
-        width: 240px;
-
-        height: 165px;
-
+    .slider {
+        height: 48lvh;
     }
 
-}
-
-
-/* ==========================================
-   CELULARES
-========================================== */
-
-@media (max-width: 600px) {
-
-    .inicio {
-
-        min-height: 100svh;
-
-        padding: var(--spacing-lg) 0;
-
+    .slider-item img {
+        max-width: 90vw;
     }
-
-    .inicio-contenido {
-
-        width: 90%;
-
-        margin-bottom: var(--spacing-xl);
-
-    }
-
-    .inicio-etiqueta {
-
-        font-size: 0.65rem;
-
-        letter-spacing: 0.15em;
-
-    }
-
-    .inicio-contenido h1 {
-
-        font-size: clamp(2.8rem, 13vw, 4rem);
-
-    }
-
-    .inicio-contenido h2 {
-
-        font-size: 0.9rem;
-
-        line-height: 1.6;
-
-    }
-
-    .slider-secuencia {
-
-        gap: var(--spacing-sm);
-
-        padding-right: var(--spacing-sm);
-
-    }
-
-    .slider-item {
-
-        width: 70vw;
-
-        height: 50lvh;
-
-        border-radius: var(--radius-md);
-
-    }
-
-    .inicio-scroll {
-
-        bottom: var(--spacing-md);
-
-        font-size: 0.65rem;
-
-    }
-
-    .decoracion {
-
-        opacity: 0.22;
-
-    }
-
-}
-
-
-/* ==========================================
-   ACCESIBILIDAD
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .slider-grupo,
-    .decoracion,
-    .scroll-icon,
-    .inicio-contenido,
-    .inicio-scroll {
-
-        animation: none !important;
-
-    }
-
-}
-
-
-@media (max-width: 900px) {
 
     .collage-grid {
         columns: 2;
@@ -135,10 +28,90 @@
     .modal-informacion {
         padding: var(--spacing-lg);
     }
-
 }
 
+
+/* ==========================================
+   CELULARES
+========================================== */
+
 @media (max-width: 600px) {
+
+    /* INICIO */
+
+    .inicio {
+        height: 100vh;
+        height: 100lvh;
+        min-height: 100vh;
+        min-height: 100lvh;
+
+        padding: 0.8rem 0 3.5rem;
+    }
+
+    .inicio-contenido {
+        width: 95%;
+        padding: 0.5rem;
+        gap: 0.4rem;
+    }
+
+    .inicio-etiqueta {
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+    }
+
+    .inicio-contenido h1 {
+        font-size: clamp(2.8rem, 13vw, 4rem);
+    }
+
+    .inicio-contenido h2 {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .inicio-separador {
+        margin-top: 0.2rem;
+    }
+
+    /* SLIDER */
+
+    .slider {
+        height: 42lvh;
+    }
+
+    .slider-secuencia {
+        gap: var(--spacing-sm);
+        padding-right: var(--spacing-sm);
+    }
+
+    .slider-item img {
+        max-width: 90vw;
+        border-radius: 22px;
+    }
+
+    .slider-info {
+        padding: 12px;
+        gap: 5px;
+    }
+
+    .slider-info h3 {
+        font-size: var(--font-size-md);
+    }
+
+    .slider-info p {
+        font-size: var(--font-size-xs);
+    }
+
+    .inicio-scroll {
+        bottom: var(--spacing-md);
+        font-size: 0.65rem;
+    }
+
+    .decoracion {
+        opacity: 0.22;
+    }
+
+
+    /* COLLAGE */
 
     #collage-conteiner {
         width: 92%;
@@ -158,6 +131,9 @@
     .collage-card-overlay {
         display: none;
     }
+
+
+    /* MODAL */
 
     .imagen-modal {
         width: 92%;
@@ -190,14 +166,39 @@
         font-size: 1.3rem;
     }
 
+
+    /* SORPRESA */
+
+    .regalo-icono {
+        font-size: 70px;
+    }
+
+    .sorpresa-frase p {
+        font-size: var(--font-size-lg);
+    }
 }
 
 
 /* ==========================================
-   REDUCIR MOVIMIENTO
+   ACCESIBILIDAD
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .slider-grupo,
+    .decoracion,
+    .scroll-icon,
+    .inicio-contenido,
+    .inicio-scroll,
+    .inicio,
+    .inicio-etiqueta,
+    .inicio-contenido h1,
+    .inicio-contenido h2,
+    .inicio-separador,
+    .slider,
+    .inicio-decoraciones {
+        animation: none !important;
+    }
 
     .inicio,
     .inicio-etiqueta,
@@ -207,30 +208,67 @@
     .slider,
     .inicio-decoraciones,
     .inicio-scroll {
-
-        animation: none !important;
-
         opacity: 1;
-
         filter: none;
-
         transform: none;
-
         clip-path: none;
-
     }
 
-}
+    .regalo-animado .regalo-icono {
+        animation: none;
+    }
 
-@media (hover: none) {
-    .slider-item img {
+    .regalo-animado .regalo-tapa,
+    .regalo-animado .regalo-figura,
+    .regalo-animado .regalo-particula {
+        animation: none;
+    }
+
+    .sorpresa-frase {
         transition: none;
     }
 }
 
+
+/* ==========================================
+   DISPOSITIVOS SIN HOVER
+========================================== */
+
 @media (hover: none) {
+
+    .slider-item img {
+        transition: none;
+    }
+
     .slider-item:active .slider-info {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .slider {
+        height: 48lvh;
+    }
+
+    .slider-item img {
+        max-width: 75vw;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .slider {
+        height: 42lvh;
+    }
+
+    .slider-item {
+        border-radius: 16px;
+    }
+
+    .slider-item img {
+        max-width: 82vw;
     }
 }

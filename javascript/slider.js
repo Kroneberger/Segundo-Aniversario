@@ -171,8 +171,14 @@ function configurarPausa() {
 }
 
 function configurarCierreInfo() {
-    document.addEventListener("click", () => {
+    document.addEventListener("click", evento => {
+        const fotografia = evento.target.closest(".slider-item");
+
+        if (fotografia) return;
+
         document.querySelectorAll(".slider-item.info-fija")
-            .forEach(item => item.classList.remove("info-fija"));
+            .forEach(item => {
+                item.classList.remove("info-fija");
+            });
     });
 }

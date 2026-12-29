@@ -71,7 +71,6 @@
             <!-- COLLAGE -->
             <section id="collage-conteiner">
                 <div class="collage-encabezado">
-                    <span>OUR MEMORIES</span>
                     <h2>Fotitos de estos dos lindos añoos</h2>
                 </div>
                 <div id="collage-grid" class="collage-grid">
@@ -109,11 +108,110 @@
 
         </main>
 
+        <section id="control-conteiner" class="control-privacidad">
 
+            <div class="control-card">
+
+                <div class="control-encabezado">
+                    <span class="control-etiqueta">CONFIGURACIÓN</span>
+                    <h2>Un espacio para nosotros</h2>
+                    <p>Podés cambiar el estado de nuestra página.</p>
+                </div>
+
+                <div class="control-estado">
+                    <span class="estado-indicador"></span>
+                    <span id="estado-texto">Modo público</span>
+                </div>
+
+                <form id="modo-form" class="control-form">
+
+                    <label for="clave-privada">
+                        Contraseña
+                    </label>
+
+                    <div class="campo-password">
+
+                        <input
+                            type="password"
+                            id="clave-privada"
+                            placeholder="Ingresá la contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="toggle-password"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false"
+                        >
+                            <svg id="icono-ojo" viewBox="0 0 24 24">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+
+                    </div>
+
+                    <button type="submit" id="btn-privado">
+                        Activar modo privado
+                    </button>
+
+                </form>
+                    
+                <button
+                    type="button"
+                    id="btn-publico"
+                    class="btn-publico"
+                    hidden
+                >
+                    Volver al modo público
+                </button>
+
+                <p id="control-mensaje" aria-live="polite"></p>
+
+            </div>
+
+        </section>  
         <!-- SORPRESA FINAL -->
-        <section id="sorpresa-conteiner">
+        <section id="sorpresa-conteiner" class="sorpresa">
 
-            <h2>Y todavía nos quedan muchos recuerdos por crear...</h2>
+            <div class="sorpresa-encabezado">
+                <h2>Y todavía nos quedan muchos recuerdos por crear...</h2>
+                <span>UNA PEQUEÑA SORPRESA</span>
+                <h3>Algo para vos</h3>
+            </div>
+
+            <div class="sorpresa-contenido">
+
+                <button
+                    id="regalo-btn"
+                    class="regalo-btn"
+                    type="button"
+                    aria-label="Abrir regalo"
+                >
+                    <span class="regalo-figura">
+                        <span class="regalo-tapa">
+                            <span class="regalo-moño"></span>
+                        </span>
+
+                        <span class="regalo-caja">
+                            <span class="regalo-cinta"></span>
+                        </span>
+                    </span>
+
+                    <span class="regalo-particula particula-1">♡</span>
+                    <span class="regalo-particula particula-2">✦</span>
+                    <span class="regalo-particula particula-3">♡</span>
+                    <span class="regalo-particula particula-4">✧</span>
+                </button>
+
+                <div id="sorpresa-frase" class="sorpresa-frase" aria-live="polite">
+                    <p id="sorpresa-texto"></p>
+                </div>
+
+            </div>
 
         </section>
 

@@ -1,0 +1,409 @@
+/* =========================================
+   SORPRESA - REGALO
+========================================= */
+
+.sorpresa {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-sm);
+}
+
+.sorpresa-encabezado {
+    margin-bottom: var(--spacing-lg);
+}
+
+.sorpresa-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+/* =========================================
+   REGALO ANIMADO
+========================================= */
+
+.regalo-btn {
+    position: relative;
+    width: 170px;
+    height: 155px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.regalo-figura {
+    position: relative;
+    display: block;
+    width: 110px;
+    height: 105px;
+    transition: transform 400ms ease;
+}
+
+.regalo-btn:hover .regalo-figura {
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* CAJA */
+
+.regalo-caja {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 110px;
+    height: 75px;
+    background: var(--color-primary);
+    border-radius: 5px 5px 9px 9px;
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
+}
+
+/* CINTA VERTICAL */
+
+.regalo-cinta {
+    position: absolute;
+    left: 43px;
+    top: 0;
+    width: 24px;
+    height: 100%;
+    background: var(--color-accent);
+}
+
+/* TAPA */
+
+.regalo-tapa {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    left: -5px;
+    width: 120px;
+    height: 27px;
+    background: var(--color-primary-light);
+    border-radius: 6px;
+    transform-origin: left bottom;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .12);
+}
+
+/* MOÑO */
+
+.regalo-moño {
+    position: absolute;
+    width: 30px;
+    height: 20px;
+    top: -15px;
+    left: 45px;
+    border: 7px solid var(--color-accent);
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(-15deg);
+}
+
+.regalo-moño::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 20px;
+    top: -7px;
+    left: 12px;
+    border: 7px solid var(--color-accent);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(30deg);
+}
+
+/* APERTURA */
+
+.regalo-animado .regalo-tapa {
+    animation: levantar-tapa 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.regalo-animado .regalo-figura {
+    animation: salto-regalo 700ms ease;
+}
+
+@keyframes levantar-tapa {
+    0% {
+        transform: rotate(0) translateY(0);
+    }
+
+    40% {
+        transform: rotate(-25deg) translate(-10px, -20px);
+    }
+
+    100% {
+        transform: rotate(-18deg) translate(-12px, -25px);
+    }
+}
+
+@keyframes salto-regalo {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    35% {
+        translate: 0 -12px;
+    }
+
+    65% {
+        translate: 0 3px;
+    }
+}
+
+/* PARTÍCULAS */
+
+.regalo-particula {
+    position: absolute;
+    opacity: 0;
+    color: var(--color-primary-light);
+    font-size: 24px;
+    pointer-events: none;
+}
+
+.particula-1 { top: 25px; left: 15px; }
+.particula-2 { top: 10px; right: 20px; }
+.particula-3 { bottom: 35px; left: 5px; }
+.particula-4 { bottom: 30px; right: 5px; }
+
+.regalo-animado .regalo-particula {
+    animation: salir-particulas 900ms ease both;
+}
+
+.regalo-animado .particula-2 {
+    animation-delay: 100ms;
+}
+
+.regalo-animado .particula-3 {
+    animation-delay: 180ms;
+}
+
+.regalo-animado .particula-4 {
+    animation-delay: 250ms;
+}
+
+@keyframes salir-particulas {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(.5);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-35px) scale(1.2);
+    }
+}
+
+/* ENTRADA DE LA FRASE */
+
+.sorpresa-frase.frase-visible p {
+    animation: revelar-frase 700ms ease both;
+}
+
+@keyframes revelar-frase {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+/* FRASE */
+
+.sorpresa-frase {
+    max-width: 550px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 600ms ease;
+}
+
+.sorpresa-frase p {
+    font-family: var(--font-secondary);
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+.sorpresa-frase.frase-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   CONTROL DE PRIVACIDAD
+========================================= */
+
+.control-privacidad {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-xl) var(--spacing-sm);
+}
+
+.control-card {
+    width: min(100%, 480px);
+    padding: var(--spacing-lg);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+
+.control-encabezado {
+    margin-bottom: var(--spacing-md);
+}
+
+.control-etiqueta {
+    color: var(--color-primary-light);
+    font-size: var(--font-size-xs);
+    letter-spacing: 2px;
+}
+
+.control-encabezado h2 {
+    margin: 12px 0;
+    font-family: var(--font-secondary);
+    font-size: var(--font-size-xl);
+}
+
+.control-encabezado p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.control-estado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: var(--spacing-md) 0;
+    font-size: var(--font-size-sm);
+}
+
+.estado-indicador {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #75A982;
+}
+
+.modo-privado .estado-indicador {
+    background: var(--color-primary-light);
+}
+
+.control-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.control-form label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.control-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.control-form input:focus {
+    border-color: var(--color-primary-light);
+}
+
+.control-form button,
+.btn-publico {
+    padding: 13px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-white);
+    transition:
+        background var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.control-form button:hover,
+.btn-publico:hover {
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-publico {
+    margin-top: 10px;
+}
+
+.control-form[hidden],
+.btn-publico[hidden] {
+    display: none;
+}
+
+#control-mensaje {
+    min-height: 20px;
+    margin-top: 12px;
+    color: var(--color-primary-light);
+    font-size: var(--font-size-xs);
+}
+
+/* =========================================
+   MOSTRAR / OCULTAR CONTRASEÑA
+========================================= */
+
+.campo-password {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.campo-password input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.campo-password .toggle-password {
+    position: absolute;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast);
+}
+
+.campo-password .toggle-password:hover {
+    background-color: var(--color-background-secondary);
+    color: var(--color-primary);
+}
+
+.campo-password .toggle-password svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

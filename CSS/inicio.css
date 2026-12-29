@@ -4,25 +4,22 @@
 ========================================== */
 
 .inicio {
-
     position: relative;
-
     width: 100%;
+    height: 100vh;
+    height: 100lvh;
     min-height: 100vh;
-    min-height: 100svh;
+    min-height: 100lvh;
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
 
     overflow: hidden;
-
-    padding: var(--spacing-xl) 0;
+    padding: 1rem 0 4rem;
 
     background-color: var(--color-background);
-
 }
 
 
@@ -31,60 +28,48 @@
 ========================================== */
 
 .inicio-contenido {
-
     position: relative;
     z-index: var(--z-content);
 
     width: min(90%, 850px);
+    margin: 0;
+    padding: 0.5rem 1rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
 
     text-align: center;
-
-    margin-bottom: var(--spacing-xl);
-
 }
 
 .inicio-etiqueta {
-
     display: block;
-
-    margin-bottom: var(--spacing-md);
+    margin: 0;
 
     color: var(--color-primary-light);
-
     font-size: var(--font-size-xs);
-
     font-weight: 600;
-
     letter-spacing: 0.25em;
-
 }
 
 .inicio-contenido h1 {
+    margin: 0;
 
     color: var(--color-primary);
-
     font-family: var(--font-secondary);
-
     font-size: clamp(3rem, 7vw, 6rem);
-
     font-weight: 500;
-
     line-height: 1.05;
-
 }
 
 .inicio-contenido h2 {
-
-    margin-top: var(--spacing-md);
+    margin: 0;
 
     color: var(--color-text-secondary);
-
     font-size: clamp(0.9rem, 2vw, 1.15rem);
-
     font-weight: 400;
-
     letter-spacing: 0.04em;
-
 }
 
 
@@ -93,30 +78,23 @@
 ========================================== */
 
 .inicio-separador {
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     gap: var(--spacing-sm);
 
-    margin-top: var(--spacing-lg);
+    margin-top: 0.3rem;
 
     color: var(--color-accent);
-
     font-size: 1.3rem;
-
 }
 
 .inicio-separador span:not(:nth-child(2)) {
-
     width: 55px;
     height: 1px;
-
     background-color: var(--color-accent);
-
 }
+
 
 
 /* ==========================================
@@ -124,14 +102,15 @@
 ========================================== */
 
 .slider {
-
     position: relative;
-
     width: 100%;
+    height: clamp(40lvh, 52lvh, 60lvh);
+
+    display: flex;
+    align-items: center;
 
     overflow: hidden;
-
-    padding: var(--spacing-sm) 0;
+    padding: 0;
 
     mask-image: linear-gradient(
         to right,
@@ -140,151 +119,87 @@
         black 92%,
         transparent
     );
-
 }
 
 .slider-grupo {
-
     display: flex;
+    align-items: stretch;
 
     width: max-content;
+    height: 100%;
 
-    animation: slider-infinito
+    animation:
+        slider-infinito
         var(--slider-duration, 35s)
         linear
         infinite;
 
     will-change: transform;
-
 }
 
 .slider-secuencia {
-
     display: flex;
+    align-items: stretch;
 
     flex-shrink: 0;
-
-    gap: var(--spacing-md);
-
-    padding-right: var(--spacing-md);
-
-}
-
-.slider-item {
-
-    flex: 0 0 auto;
-
-    width: clamp(500px, 80vw, 500px);
-
-    height: clamp(500px, 80vw, 600px);
-
-    overflow: hidden;
-
-    border-radius: var(--radius-md);
-
-    box-shadow: var(--shadow-soft);
-
-    background-color: var(--color-background-secondary);
-
-}
-
-.slider-item img {
-
-    width: 100%;
     height: 100%;
 
-    object-fit: cover;
-
-    transition: transform var(--transition-smooth);
-
-}
-
-.slider-item:hover img {
-
-    transform: scale(1.06);
-
+    gap: var(--spacing-md);
+    padding-right: var(--spacing-md);
 }
 
 
 /* ==========================================
-   5. PAUSA DEL SLIDER
+   5. FOTOGRAFÍAS
 ========================================== */
-
-.slider-pausado {
-
-    animation-play-state: paused;
-
-}
-
-
-/* ==========================================
-   6. INDICACIÓN DE SCROLL
-========================================== */
-
-.inicio-scroll {
-
-    position: absolute;
-
-    bottom: var(--spacing-lg);
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: var(--spacing-xs);
-
-    color: var(--color-primary);
-
-    font-size: var(--font-size-xs);
-
-    font-weight: 600;
-
-    letter-spacing: 0.12em;
-
-    white-space: nowrap;
-
-    z-index: var(--z-content);
-
-}
-
-.scroll-icon {
-
-    font-size: 1.5rem;
-
-    animation: movimiento-scroll 1.5s ease-in-out infinite;
-
-}
-
-.slider-item {
-    overflow: hidden;
-}
-
-.slider-item img {
-    transition: transform 700ms ease;
-}
-
-.slider-item:hover img {
-    transform: scale(1.07);
-}
-
-/* =========================================
-   INFORMACIÓN DE LAS FOTOGRAFÍAS
-========================================= */
 
 .slider-item {
     position: relative;
+
+    flex: 0 0 auto;
+    width: max-content;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(107, 52, 69, 0.12);
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px rgba(51, 43, 43, 0.14);
+    background-color: var(--color-background-secondary);
+
     cursor: pointer;
+    isolation: isolate;
 }
+
+.slider-item img {
+    display: block;
+
+    width: auto;
+    height: 100%;
+    max-width: 70vw;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: inherit;
+
+    transition: transform 500ms ease;
+}
+
+
+/* ==========================================
+   INFORMACIÓN DE LAS FOTOGRAFÍAS
+========================================== */
 
 .slider-info {
     position: absolute;
     inset: 0;
+    z-index: 2;
 
     display: flex;
     flex-direction: column;
@@ -294,14 +209,16 @@
     padding: 20px;
 
     color: var(--color-white);
+
     background: linear-gradient(
         to top,
-        rgba(30, 20, 25, .90),
-        rgba(30, 20, 25, .05)
+        rgba(30, 20, 25, 0.92),
+        rgba(30, 20, 25, 0.35) 45%,
+        transparent
     );
 
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
 
     transition:
         opacity 350ms ease,
@@ -324,11 +241,49 @@
 
 .slider-info-datos {
     font-size: var(--font-size-xs);
-    opacity: .8;
+    opacity: 0.85;
 }
 
 .slider-info p {
     margin: 0;
     font-size: var(--font-size-sm);
     line-height: 1.5;
+}
+
+/* ==========================================
+   7. PAUSA DEL SLIDER
+========================================== */
+
+.slider-pausado {
+    animation-play-state: paused;
+}
+
+
+/* ==========================================
+   8. INDICACIÓN DE SCROLL
+========================================== */
+
+.inicio-scroll {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+
+    z-index: var(--z-content);
+}
+
+.scroll-icon {
+    font-size: 1.5rem;
+    animation: movimiento-scroll 1.5s ease-in-out infinite;
 }

@@ -16,7 +16,7 @@ export const CONFIG = {
 
     // Configuración del slider
     slider: {
-        velocidad: 35, // Segundos para completar el recorrido
+        velocidad: 80, // Segundos para completar el recorrido
         pausaHover: true
     },
 
@@ -43,14 +43,14 @@ export const CONFIG = {
 export const CONTENIDO = {
 
     publica: {
-        titulo: "Nuestra historia",
-        subtitulo: "Dos años de momentos inolvidables.",
+        titulo: "Feliz segundo aniversariooo",
+        subtitulo: "Dos años hermosos con vos",
         frase: "Lo mejor de mi vida es poder compartirla con vos."
     },
 
     privada: {
-        titulo: "Nuestro pequeño mundo",
-        subtitulo: "Un lugar donde guardamos nuestros recuerdos.",
+        titulo: "Feliz segundo aniversarioo preciosa",
+        subtitulo: "Dos años con el amorch de mi vida",
         frase: "Hay momentos que solamente nosotros podemos entender."
     }
 
