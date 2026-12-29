@@ -137,7 +137,7 @@ export const IMAGENES = [
     },
     {
         id: 101,
-        url: "../assets/fotos/Mar-Del-Plata-01.jpg",
+        url: "assets/fotos/Mar-Del-Plata-01.jpg",
         lugar: "En Mar del Plata",
         fecha: "03/09/2026",
         contexto: "Habiamos salido a tomar unos matees",
@@ -145,7 +145,7 @@ export const IMAGENES = [
     },
     {
         id: 102,
-        url: "../assets/fotos/Mar-Del-Plata-02.jpg",
+        url: "assets/fotos/Mar-Del-Plata-02.jpg",
         lugar: "En Mar del Plata",
         fecha: "03/05/2026",
         contexto: "Habiamos salido a tomar unos matess",
