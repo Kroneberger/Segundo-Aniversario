@@ -1,7 +1,7 @@
 export const IMAGENES = [
     {
         id: 1,
-        url: "../assets/fotos/Primera-Historia.jpg",
+        url: "/assets/fotos/Primera-Historia.jpg",
         lugar: "En la Salada",
         fecha: "23/01/2026",
         contexto: "Nuestra primer historiaaaa",
@@ -9,7 +9,7 @@ export const IMAGENES = [
     },
     {
         id: 2,
-        url: "../assets/fotos/Cumple-Viole.jpg",
+        url: "/assets/fotos/Cumple-Viole.jpg",
         lugar: "En tu casa",
         fecha: "16/02/2025",
         contexto: "En el 15 de violetaa",
