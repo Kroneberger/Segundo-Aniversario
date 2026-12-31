@@ -107,11 +107,11 @@
 @keyframes aparecer-abajo {
     from {
         opacity: 0;
-        transform: translate(-50%, 20px);
+        transform: translate(20px);
     }
     to {
         opacity: 1;
-        transform: translate(-50%, 0);
+        transform: translate(0);
     }
 }
 @keyframes flotar {
@@ -129,5 +129,79 @@
     }
     to {
         transform: translateX(-50%);
+    }
+}
+
+
+/* ==========================================
+   COLLAGE - ENTRADA DEL ENCABEZADO
+========================================== */
+
+.collage-encabezado {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+
+    transition:
+        opacity 900ms ease,
+        transform 900ms ease,
+        filter 900ms ease;
+}
+
+.collage-encabezado.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+
+/* ==========================================
+   COLLAGE - MOVIMIENTO DE TARJETAS
+========================================== */
+
+.collage-card {
+    transition-delay: 0ms;
+}
+
+.collage-card.visible {
+    transition-delay: var(--delay, 0ms);
+}
+
+
+/* ==========================================
+   MICROINTERACCIONES
+========================================== */
+
+.collage-card:active {
+    transform: scale(0.98);
+}
+
+.modal-cerrar:active {
+    transform: scale(0.9);
+}
+
+
+/* ==========================================
+   MOVIMIENTO REDUCIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .collage-card,
+    .collage-card img,
+    .collage-card-overlay,
+    .collage-encabezado,
+    .modal-cerrar {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .collage-card {
+        opacity: 1;
+    }
+
+    .collage-encabezado {
+        opacity: 1;
     }
 }

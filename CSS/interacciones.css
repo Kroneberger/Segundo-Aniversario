@@ -5,6 +5,11 @@
 .sorpresa {
     text-align: center;
     padding: var(--spacing-2xl) var(--spacing-sm);
+    background: var(--color-white);
+    width: 90%;
+    margin: auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow-medium);
 }
 
 .sorpresa-encabezado {
@@ -196,6 +201,24 @@
 }
 
 /* ENTRADA DE LA FRASE */
+
+
+/* ==========================================
+   IMÁGENES DE SORPRESA
+========================================== */
+
+#sorpresa-imagen {
+    display: none;
+    width: 100%;
+    max-width: 320px;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    margin: 0 auto;
+    animation: revelar-frase 700ms ease both;
+}
+
 
 .sorpresa-frase.frase-visible p {
     animation: revelar-frase 700ms ease both;
@@ -407,3 +430,5 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+

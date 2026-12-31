@@ -1,8 +1,4 @@
 
-/* ==========================================
-   IMPORTACIONES
-========================================== */
-
 import { IMAGENES } from "./imagenes.js";
 
 
@@ -11,24 +7,17 @@ import { IMAGENES } from "./imagenes.js";
 ========================================== */
 
 const collageGrid = document.getElementById("collage-grid");
-
 const modal = document.getElementById("imagen-modal");
-
 
 /* ==========================================
    INICIALIZACIÓN
 ========================================== */
 
 export function iniciarCollage() {
-
     if (!collageGrid || !modal) return;
-
     renderizarCollage();
-
     configurarModal();
-
     configurarAnimaciones();
-
 }
 
 
@@ -37,19 +26,12 @@ export function iniciarCollage() {
 ========================================== */
 
 function renderizarCollage() {
-
     const fragmento = document.createDocumentFragment();
-
-    IMAGENES.forEach(imagen => {
-
-        const tarjeta = crearTarjeta(imagen);
-
+    IMAGENES.forEach((imagen, indice) => {
+        const tarjeta = crearTarjeta(imagen, indice);
         fragmento.appendChild(tarjeta);
-
     });
-
     collageGrid.replaceChildren(fragmento);
-
 }
 
 
@@ -57,51 +39,35 @@ function renderizarCollage() {
    CREAR TARJETA
 ========================================== */
 
-function crearTarjeta(imagen) {
-
+function crearTarjeta(imagen, indice) {
     const tarjeta = document.createElement("button");
-
     tarjeta.type = "button";
-
     tarjeta.className = "collage-card";
-
     tarjeta.dataset.id = imagen.id;
-
     tarjeta.setAttribute(
         "aria-label",
         `Abrir recuerdo: ${imagen.alt || imagen.id}`
     );
 
+    tarjeta.style.setProperty(
+        "--delay",
+        `${indice * 20}ms`
+    );
     const img = document.createElement("img");
-
     img.src = imagen.url;
-
     img.alt = imagen.alt || "Fotografía de un recuerdo";
-
     img.loading = "lazy";
-
     img.draggable = false;
-
     const contenido = document.createElement("span");
-
     contenido.className = "collage-card-overlay";
-
     const emoji = document.createElement("span");
-
     emoji.textContent = imagen.plus?.emoji || "♡";
-
     contenido.appendChild(emoji);
-
     tarjeta.append(img, contenido);
-
     tarjeta.addEventListener("click", () => {
-
         abrirModal(imagen);
-
     });
-
     return tarjeta;
-
 }
 
 
@@ -110,43 +76,22 @@ function crearTarjeta(imagen) {
 ========================================== */
 
 function abrirModal(imagen) {
-
     const img = modal.querySelector("#modal-imagen");
-
     const lugar = modal.querySelector("#modal-lugar");
-
     const fecha = modal.querySelector("#modal-fecha");
-
     const contexto = modal.querySelector("#modal-contexto");
-
-    const plusTitulo = modal.querySelector("#modal-plus-titulo");
-
     const plusDescripcion = modal.querySelector("#modal-plus-descripcion");
-
     const plusEmoji = modal.querySelector("#modal-plus-emoji");
-
-
     img.src = imagen.url;
-
     img.alt = imagen.alt || "Recuerdo especial";
-
     lugar.textContent = imagen.lugar || "";
-
     fecha.textContent = imagen.fecha
         ? formatearFecha(imagen.fecha)
         : "";
-
     contexto.textContent = imagen.contexto || "";
-
-    plusTitulo.textContent = imagen.plus?.titulo || "";
-
-    plusDescripcion.textContent = imagen.plus?.descripcion || "";
-
+    plusDescripcion.textContent = imagen.plus || "Te amoo mi reina";
     plusEmoji.textContent = imagen.plus?.emoji || "♡";
-
-
     modal.showModal();
-
 }
 
 
@@ -155,17 +100,13 @@ function abrirModal(imagen) {
 ========================================== */
 
 function formatearFecha(fecha) {
-
     const [dia, mes, anio] = fecha.split("/").map(Number);
-
     const fechaLocal = new Date(anio, mes - 1, dia);
-
     return new Intl.DateTimeFormat("es-AR", {
         day: "numeric",
         month: "long",
         year: "numeric"
     }).format(fechaLocal);
-
 }
 
 
@@ -174,25 +115,15 @@ function formatearFecha(fecha) {
 ========================================== */
 
 function configurarModal() {
-
     const cerrar = modal.querySelector(".modal-cerrar");
-
     cerrar.addEventListener("click", () => {
-
         modal.close();
-
     });
-
     modal.addEventListener("click", evento => {
-
         if (evento.target === modal) {
-
             modal.close();
-
         }
-
     });
-
 }
 
 

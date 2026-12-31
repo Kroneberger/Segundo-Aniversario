@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +16,33 @@
 <body>
     <div id="contenido-total">
         <!-- INICIO -->
-        
+        <div class="decoraciones-fondo" aria-hidden="true">
+            <span class="flotante flotante-1">♡</span>
+            <span class="flotante flotante-2">✧</span>
+            <span class="flotante flotante-3">♡</span>
+            <span class="flotante flotante-4">✦</span>
+            <span class="flotante flotante-5">♡</span>
+            <span class="flotante flotante-6">✧</span>
+            <span class="flotante flotante-7">♡</span>
+            <span class="flotante flotante-8">✦</span>
+            <span class="flotante flotante-9">♡</span>
+            <span class="flotante flotante-10">✧</span>
+            <span class="flotante flotante-11">♡</span>
+            <span class="flotante flotante-12">✦</span>
+            <span class="flotante flotante-13">♡</span>
+            <span class="flotante flotante-14">✧</span>
+            <span class="flotante flotante-15">♡</span>
+            <span class="flotante flotante-16">✦</span>
+            <span class="flotante flotante-17">✦</span>
+            <span class="flotante flotante-18">♡</span>
+            <span class="flotante flotante-19">✧</span>
+            <span class="flotante flotante-20">♡</span>
+            <span class="flotante flotante-21">✦</span>
+            <span class="flotante flotante-22">♡</span>
+            <span class="flotante flotante-23">✧</span>
+            <span class="flotante flotante-24">♡</span>
+            <span class="flotante flotante-25">✦</span>
+        </div>
         <header id="inicio" class="inicio">
             <!-- FONDO DECORATIVO -->
             <div class="inicio-decoraciones" aria-hidden="true">
@@ -60,14 +84,6 @@
         </header>
         <!-- CONTENIDO PRINCIPAL -->
         <main>
-            <!-- CONTROL DE PRIVACIDAD -->
-            <section id="control-conteiner">
-                <p>Configuración de la página</p>
-            </section>
-            <!-- FRASES -->
-            <section id="frases-conteiner">
-                <p>Frases y mensajes especiales</p>
-            </section>
             <!-- COLLAGE -->
             <section id="collage-conteiner">
                 <div class="collage-encabezado">
@@ -94,137 +110,84 @@
                             <div class="modal-plus">
                                 <span id="modal-plus-emoji"></span>
                                 <div>
-                                    <h3 id="modal-plus-titulo"></h3>
+                                    <h3 id="modal-plus-titulo">Plus:</h3>
                                     <p id="modal-plus-descripcion"></p>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </dialog>
-
-
             </section>
-
         </main>
-
         <section id="control-conteiner" class="control-privacidad">
-
             <div class="control-card">
-
                 <div class="control-encabezado">
-                    <span class="control-etiqueta">CONFIGURACIÓN</span>
-                    <h2>Un espacio para nosotros</h2>
-                    <p>Podés cambiar el estado de nuestra página.</p>
+                    <span class="control-etiqueta"></span>
+                    <h2>Podés cambiar el estado de nuestra página</h2>
+                    <p>Cambia el estado y mira como cambian las frases del regalo</p>
                 </div>
-
                 <div class="control-estado">
                     <span class="estado-indicador"></span>
                     <span id="estado-texto">Modo público</span>
                 </div>
-
                 <form id="modo-form" class="control-form">
-
                     <label for="clave-privada">
                         Contraseña
                     </label>
-
                     <div class="campo-password">
-
-                        <input
-                            type="password"
-                            id="clave-privada"
-                            placeholder="Ingresá la contraseña"
-                            autocomplete="current-password"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            id="toggle-password"
-                            class="toggle-password"
-                            aria-label="Mostrar contraseña"
-                            aria-pressed="false"
-                        >
+                        <input type="password" id="clave-privada" placeholder="Ingresá la contraseña" autocomplete="current-password" required>
+                        <button type="button" id="toggle-password" class="toggle-password" aria-label="Mostrar contraseña" aria-pressed="false" >
                             <svg id="icono-ojo" viewBox="0 0 24 24">
                                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
                                 <circle cx="12" cy="12" r="3"/>
                             </svg>
                         </button>
-
                     </div>
-
                     <button type="submit" id="btn-privado">
                         Activar modo privado
                     </button>
-
                 </form>
-                    
-                <button
-                    type="button"
-                    id="btn-publico"
-                    class="btn-publico"
-                    hidden
-                >
+                <button type="button" id="btn-publico" class="btn-publico" hidden>
                     Volver al modo público
                 </button>
-
                 <p id="control-mensaje" aria-live="polite"></p>
-
             </div>
-
         </section>  
         <!-- SORPRESA FINAL -->
         <section id="sorpresa-conteiner" class="sorpresa">
-
             <div class="sorpresa-encabezado">
-                <h2>Y todavía nos quedan muchos recuerdos por crear...</h2>
-                <span>UNA PEQUEÑA SORPRESA</span>
-                <h3>Algo para vos</h3>
+                <h2>UNA PEQUEÑA SORPRESA</h2>
+                <span>Hace click en el regalito</span>
             </div>
-
             <div class="sorpresa-contenido">
-
-                <button
-                    id="regalo-btn"
-                    class="regalo-btn"
-                    type="button"
-                    aria-label="Abrir regalo"
-                >
+                <button id="regalo-btn" class="regalo-btn" type="button" aria-label="Abrir regalo">
                     <span class="regalo-figura">
                         <span class="regalo-tapa">
                             <span class="regalo-moño"></span>
                         </span>
-
                         <span class="regalo-caja">
                             <span class="regalo-cinta"></span>
                         </span>
                     </span>
-
                     <span class="regalo-particula particula-1">♡</span>
                     <span class="regalo-particula particula-2">✦</span>
                     <span class="regalo-particula particula-3">♡</span>
                     <span class="regalo-particula particula-4">✧</span>
                 </button>
-
-                <div id="sorpresa-frase" class="sorpresa-frase" aria-live="polite">
+                <div id="sorpresa-frase">
                     <p id="sorpresa-texto"></p>
+                    <img id="sorpresa-imagen" src="" alt="Nuestra sorpresa">
                 </div>
-
             </div>
-
         </section>
-
-
+        <footer>
+            <h3>Espero que te haya gustado el regalito, medio sencillo pero hecho con mucho amor</h3>
+            <p>Te re amoo mi reina y epsero que pasemos muchos mas años felices juntos</p>
+        </footer>
         <!-- NOTAS DE DESARROLLO -->
         <!-- Esta sección se eliminará cuando terminemos el proyecto -->
-
     </div>
-
-
     <!-- JAVASCRIPT -->
     <script type="module" src="javascript/main.js"></script>
-
 </body>
-
 </html>

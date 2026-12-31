@@ -250,18 +250,18 @@
 /* TABLETS */
 @media (max-width: 900px) {
     .slider {
-        height: 48lvh;
+        height: 50lvh;
     }
 
     .slider-item img {
-        max-width: 75vw;
+        max-width: 80vw;
     }
 }
 
 /* CELULARES */
 @media (max-width: 600px) {
     .slider {
-        height: 42lvh;
+        height: 50lvh;
     }
 
     .slider-item {
@@ -269,6 +269,7 @@
     }
 
     .slider-item img {
-        max-width: 82vw;
+        max-width: 85vw;
+        border-radius: 16px;
     }
 }
