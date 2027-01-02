@@ -1,315 +1,263 @@
 
-/* ==========================================
-   CONTENEDOR
-========================================== */
 #collage-conteiner {
-    width: min(1200px, 92%);
-    margin: 0 auto;
-    padding: var(--spacing-2xl) 0;
+    width: min(1200px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding: clamp(4rem, 8vw, 7rem) 0;
 }
+
 .collage-encabezado {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
     text-align: center;
-    margin-bottom: var(--spacing-xl);
 }
 .collage-encabezado h2 {
+    color: var(--color-primary);
     font-family: var(--font-secondary);
     font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--color-primary);
     font-weight: 500;
+    line-height: 1.12;
+    text-wrap: balance;
 }
-
-.collage-encabezado span {
-    display: block;
-    margin-bottom: var(--spacing-sm);
-    color: var(--color-primary-light);
-    font-size: var(--font-size-xs);
-    letter-spacing: 0.2em;
-}
-
-/* ==========================================
-   MASONRY
-========================================== */
 
 .collage-grid {
     columns: 3;
-    column-gap: var(--collage-gap);
+    column-gap: clamp(.65rem, 1.5vw, 1rem);
 }
 
 .collage-card {
     position: relative;
     display: block;
     width: 100%;
-    margin-bottom: var(--collage-gap);
+    margin: 0 0 clamp(.65rem, 1.5vw, 1rem);
     padding: 0;
     overflow: hidden;
-    border: 1px solid rgba(107, 52, 69, 0.08);
+    break-inside: avoid;
+    border: 1px solid rgba(107, 52, 69, .10);
     border-radius: var(--radius-md);
     background: var(--color-background-secondary);
     box-shadow: var(--shadow-soft);
-    break-inside: avoid;
     cursor: pointer;
     opacity: 0;
-    transform: translateY(35px) scale(0.97);
-    filter: blur(3px);
-    transition:
-        opacity 800ms ease,
-        transform 800ms cubic-bezier(.2,.8,.2,1),
-        filter 800ms ease,
-        box-shadow 400ms ease;
+    transform: translateY(24px) scale(.985);
+    filter: blur(2px);
+    transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.8,.2,1),
+                filter 650ms ease, box-shadow 350ms ease;
+    transition-delay: var(--delay, 0ms);
 }
-
 .collage-card.visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: none;
+    filter: none;
 }
-
 .collage-card img {
+    display: block;
     width: 100%;
     height: auto;
-    box-shadow: var(--shadow-medium);
-    display: block;
-    transition:
-        transform 700ms cubic-bezier(.2,.8,.2,1),
-        filter 500ms ease;
+    transition: transform 650ms cubic-bezier(.2,.8,.2,1), filter 400ms ease;
 }
-
 .collage-card:hover {
-    box-shadow: 0 18px 40px rgba(51, 43, 43, 0.18);
-    transform: translateY(-5px) scale(1.005);
+    box-shadow: 0 16px 34px rgba(51,43,43,.17);
 }
-
 .collage-card:hover img {
-    transform: scale(1.055);
-    filter: brightness(0.88);
+    transform: scale(1.035);
+    filter: brightness(.88);
 }
-
-
-/* ==========================================
-   OVERLAY
-========================================== */
-
+.collage-card:focus-visible,
+.modal-cerrar:focus-visible {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 4px;
+}
 .collage-card-overlay {
     position: absolute;
     inset: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: rgba(51, 43, 43, 0.15);
-    color: var(--color-white);
+    display: grid;
+    place-items: center;
+    color: white;
     font-size: 2rem;
-
+    background: rgba(51,43,43,.12);
     opacity: 0;
-    transform: scale(1.04);
-
-    transition:
-        opacity 400ms ease,
-        transform 500ms ease;
+    transition: opacity 300ms ease;
+    pointer-events: none;
 }
-
-.collage-card:hover .collage-card-overlay {
+.collage-card:hover .collage-card-overlay,
+.collage-card:focus-visible .collage-card-overlay {
     opacity: 1;
-    transform: scale(1);
 }
 
-
-/* ==========================================
-   MODAL
-========================================== */
-
+/* Ventana de detalle */
 .imagen-modal {
     position: fixed;
-
-    width: min(900px, 92%);
+    width: min(900px, calc(100% - 2rem));
     max-width: none;
-    max-height: 88vh;
-
+    max-height: min(88dvh, 820px);
     margin: auto;
     padding: 0;
-
-    overflow: visible;
-
+    overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-
     background: var(--color-white);
     color: var(--color-text);
-
-    box-shadow: var(--shadow-medium);
+    box-shadow: var(--shadow-elevated);
 }
-
 .imagen-modal::backdrop {
-    background: rgba(35, 25, 29, 0.7);
+    background: rgba(35,25,29,.72);
     backdrop-filter: blur(7px);
 }
-
 .imagen-modal[open] {
-    animation: modal-entrada 450ms cubic-bezier(.2,.8,.2,1) both;
+    animation: modal-entrada 350ms cubic-bezier(.2,.8,.2,1) both;
 }
-
-.imagen-modal[open] .modal-imagen-contenedor img {
-    animation: modal-imagen-entrada 650ms ease both;
-}
-
 .modal-contenido {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-
-    max-height: 88vh;
-    overflow: hidden;
-
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+    max-height: min(88dvh, 820px);
+    overflow: auto;
     border-radius: inherit;
 }
-
 .modal-imagen-contenedor {
-    min-height: 350px;
+    min-height: 360px;
+    max-height: min(88dvh, 820px);
     background: var(--color-background-secondary);
 }
-
 .modal-imagen-contenedor img {
     width: 100%;
     height: 100%;
-    max-height: 88vh;
+    min-height: 360px;
+    max-height: min(88dvh, 820px);
     object-fit: cover;
+    animation: modal-imagen-entrada 500ms ease both;
 }
-
-
-/* ==========================================
-   BOTÓN CERRAR
-========================================== */
-
+.modal-informacion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.15rem;
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.modal-metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .8rem;
+    color: var(--color-primary-light);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+.modal-informacion > p {
+    color: var(--color-text);
+    font-family: var(--font-secondary);
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.modal-plus {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: 1rem;
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-background);
+}
+.modal-plus > span {
+    flex: 0 0 auto;
+    font-size: 1.35rem;
+}
+.modal-plus h3 {
+    margin-bottom: .25rem;
+    color: var(--color-primary);
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+}
+.modal-plus p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
 .modal-cerrar {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 2;
-
-    width: 38px;
-    height: 38px;
-
+    top: .75rem;
+    right: .75rem;
+    z-index: 3;
     display: grid;
     place-items: center;
-
-    border: none;
-    border-radius: var(--radius-full);
-
-    background: var(--color-white);
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.96);
     color: var(--color-primary);
-
     font-size: 1.7rem;
+    line-height: 1;
     box-shadow: var(--shadow-soft);
-
-    transition:
-        transform 250ms ease,
-        background-color 250ms ease;
+    transition: transform 250ms ease, background-color 250ms ease;
 }
-
 .modal-cerrar:hover {
     transform: rotate(90deg);
-    background-color: var(--color-accent-light);
+    background: var(--color-accent-light);
 }
-
-
-/* ==========================================
-   ANIMACIONES DEL MODAL
-========================================== */
-
 @keyframes modal-entrada {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(18px) scale(.975); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 @keyframes modal-imagen-entrada {
-    from {
-        opacity: 0;
-        transform: scale(1.04);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    from { opacity: .65; transform: scale(1.025); }
+    to { opacity: 1; transform: scale(1); }
 }
 
-
-
-/* ==========================================
-   BOTÓN CERRAR
-========================================== */
-
-.modal-cerrar {
-
-    position: absolute;
-
-    top: 12px;
-
-    right: 12px;
-
-    z-index: 2;
-
-    width: 38px;
-
-    height: 38px;
-
-    border: none;
-
-    border-radius: var(--radius-full);
-
-    background: var(--color-white);
-
-    color: var(--color-primary);
-
-    font-size: 1.7rem;
-
-    box-shadow: var(--shadow-soft);
-
+@media (max-width: 900px) {
+    .collage-grid { columns: 2; }
+    .modal-contenido { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+    .modal-imagen-contenedor, .modal-imagen-contenedor img { min-height: 300px; }
 }
-
-
-/* ==========================================
-   ANIMACIÓN
-========================================== */
-
-@keyframes modal-entrada {
-
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.97);
+@media (max-width: 600px) {
+    #collage-conteiner { width: calc(100% - 1.5rem); padding: 4rem 0; }
+    .collage-encabezado { margin-bottom: 1.75rem; }
+    .collage-encabezado h2 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+    .collage-grid { columns: 2; column-gap: .6rem; }
+    .collage-card { margin-bottom: .6rem; border-radius: 10px; }
+    .collage-card-overlay { display: none; }
+    .imagen-modal {
+        width: calc(100% - 1.25rem);
+        max-height: 90dvh;
+        border-radius: 18px;
     }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+    .modal-contenido {
+        display: flex;
+        flex-direction: column;
+        max-height: 90dvh;
+        overflow-y: auto;
     }
-
+    .modal-imagen-contenedor {
+        flex: 0 0 auto;
+        height: min(38dvh, 300px);
+        min-height: 190px;
+    }
+    .modal-imagen-contenedor img {
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        object-fit: contain;
+    }
+    .modal-informacion { gap: .85rem; padding: 1.1rem; }
+    .modal-informacion > p { font-size: 1.15rem; }
+    .modal-cerrar { top: .55rem; right: .55rem; width: 38px; height: 38px; }
+}
+@media (max-width: 360px) {
+    .collage-grid { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .collage-card, .collage-card img, .collage-card-overlay,
+    .collage-encabezado, .imagen-modal[open], .modal-imagen-contenedor img,
+    .modal-cerrar {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+    .collage-card, .collage-encabezado { opacity: 1; }
 }
 
-/* =========================================
-   TRANSICIÓN DE ENTRADA DEL COLLAGE
-========================================= */
-
-.collage-encabezado {
-    opacity: 0;
-    transform: translateY(30px);
-    filter: blur(4px);
-
-    transition:
-        opacity 900ms ease,
-        transform 900ms ease,
-        filter 900ms ease;
-}
-
-.collage-encabezado.visible {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+.remover {
+    display: none;
 }

@@ -53,7 +53,7 @@ export const IMAGENES = [
         lugar: "En tu casa",
         fecha: "20/02/2025",
         contexto: "Foto random jajaj sacada por Viole",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 7,
@@ -69,7 +69,7 @@ export const IMAGENES = [
         lugar: "En tu casa",
         fecha: "12/03/2025",
         contexto: "Haciendole caballito a mi princesa",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 9,
@@ -77,7 +77,7 @@ export const IMAGENES = [
         lugar: "En tu casa",
         fecha: "19/04/2025",
         contexto: "Comple de Almeeen",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 10,
@@ -85,7 +85,7 @@ export const IMAGENES = [
         lugar: "En la plaza de Luro",
         fecha: "27/04/2025",
         contexto: "Habiamos comido en lo de tus abuelos y despues fuimos a la plaza con las nenas",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 10,
@@ -93,7 +93,7 @@ export const IMAGENES = [
         lugar: "En la plaza de Luro",
         fecha: "27/04/2025",
         contexto: "Habiamos ido a comer a lo de tus abuelos y despues fuimos a la plaza con las nenas",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 11,
@@ -117,7 +117,7 @@ export const IMAGENES = [
         lugar: "En tu casa",
         fecha: "25/06/2025",
         contexto: "Comiendo como gorditos lechones",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 12,
@@ -133,7 +133,7 @@ export const IMAGENES = [
         lugar: "En el Clasico de Burato",
         fecha: "20/07/2025",
         contexto: "Que glamour el de mi princesa",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 14,
@@ -149,7 +149,7 @@ export const IMAGENES = [
         lugar: "En el canal de la Feria, Burato",
         fecha: "13/09/2025",
         contexto: "",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 16,
@@ -157,7 +157,7 @@ export const IMAGENES = [
         lugar: "En el canal de la Feria, Burato",
         fecha: "13/09/2025",
         contexto: "",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 10,
@@ -181,7 +181,7 @@ export const IMAGENES = [
         lugar: "En mi casa",
         fecha: "09/11/2025",
         contexto: "Antes de salir para halloweeen",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 10,
@@ -189,7 +189,7 @@ export const IMAGENES = [
         lugar: "En Villa Obrera",
         fecha: "30/11/2025",
         contexto: "Mi bailarina crack hermosa",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 6,
@@ -213,7 +213,7 @@ export const IMAGENES = [
         lugar: "En Carlos Paz",
         fecha: "04/01/2026",
         contexto: "Fuimoos a patinaar jajaj complicado",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -221,7 +221,7 @@ export const IMAGENES = [
         lugar: "En tu casa",
         fecha: "30/01/2026",
         contexto: "Chill en las reposeras",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -229,7 +229,7 @@ export const IMAGENES = [
         lugar: "En la Salada",
         fecha: "23/02/2026",
         contexto: "Nos teniamos que volver a tu casa y vos no querias ajajja",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -245,7 +245,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "03/05/2026",
         contexto: "Habiamos salido a tomar unos matess",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -253,7 +253,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "15/06/2026",
         contexto: "",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -261,7 +261,7 @@ export const IMAGENES = [
         lugar: "En el Cine",
         fecha: "15/06/2026",
         contexto: "Fuimos al cine a ver ...",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -269,7 +269,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "12/07/2026",
         contexto: "Re bonita mi amorch, salimos a tomar unos matecitos",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -277,7 +277,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "12/07/2026",
         contexto: "",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -301,7 +301,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "03/09/2026",
         contexto: "Habiamos salido a tomar unos matees",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -309,7 +309,7 @@ export const IMAGENES = [
         lugar: "En tu casa",
         fecha: "29/09/2026",
         contexto: "",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -333,7 +333,7 @@ export const IMAGENES = [
         lugar: "En el dpto viejo",
         fecha: "21/11/2026",
         contexto: "",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -341,7 +341,7 @@ export const IMAGENES = [
         lugar: "En el dpto viejo",
         fecha: "21/11/2026",
         contexto: "Estamos tratando de scarnos una fotito jajs",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -349,7 +349,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "21/11/2026",
         contexto: "Salimos a pasear y despues comimos en Re Pancho, riquisimo",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -357,7 +357,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "21/11/2026",
         contexto: "Salimos a pasear y despues comimos en Re Pancho, riquisimo",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -365,7 +365,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "21/11/2026",
         contexto: "Salimos a pasear y despues comimos en Re Pancho, riquisimo",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -373,7 +373,7 @@ export const IMAGENES = [
         lugar: "En Mar del Plata",
         fecha: "14/12/2026",
         contexto: "En el puente donde pusimos el candadooo",
-        plus: ""
+        plus: "vacio"
     },
     {
         id: 100,
@@ -381,6 +381,6 @@ export const IMAGENES = [
         lugar: "En tu nuevo dptoo",
         fecha: "14/12/2026",
         contexto: "Mi reinita hermosa estudiando en el nuevo dpto",
-        plus: ""
+        plus: "vacio"
     },
 ];

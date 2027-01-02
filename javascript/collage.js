@@ -8,6 +8,7 @@ import { IMAGENES } from "./imagenes.js";
 
 const collageGrid = document.getElementById("collage-grid");
 const modal = document.getElementById("imagen-modal");
+let ultimaTarjetaActiva = null;
 
 /* ==========================================
    INICIALIZACIÓN
@@ -51,7 +52,7 @@ function crearTarjeta(imagen, indice) {
 
     tarjeta.style.setProperty(
         "--delay",
-        `${indice * 20}ms`
+        `${indice * 10}ms`
     );
     const img = document.createElement("img");
     img.src = imagen.url;
@@ -65,6 +66,7 @@ function crearTarjeta(imagen, indice) {
     contenido.appendChild(emoji);
     tarjeta.append(img, contenido);
     tarjeta.addEventListener("click", () => {
+        ultimaTarjetaActiva = tarjeta;
         abrirModal(imagen);
     });
     return tarjeta;
@@ -80,6 +82,7 @@ function abrirModal(imagen) {
     const lugar = modal.querySelector("#modal-lugar");
     const fecha = modal.querySelector("#modal-fecha");
     const contexto = modal.querySelector("#modal-contexto");
+    const plusConteiner = document.querySelector(".modal-plus");
     const plusDescripcion = modal.querySelector("#modal-plus-descripcion");
     const plusEmoji = modal.querySelector("#modal-plus-emoji");
     img.src = imagen.url;
@@ -89,8 +92,13 @@ function abrirModal(imagen) {
         ? formatearFecha(imagen.fecha)
         : "";
     contexto.textContent = imagen.contexto || "";
-    plusDescripcion.textContent = imagen.plus || "Te amoo mi reina";
-    plusEmoji.textContent = imagen.plus?.emoji || "♡";
+    const PLUS = imagen.plus;
+    const tienePlus = PLUS != null && PLUS !== "" && PLUS != "vacio";
+    plusConteiner.classList.toggle("remover", !tienePlus);
+    if (tienePlus) {
+        plusDescripcion.textContent = PLUS || "";
+        plusEmoji.textContent = "♡";
+    }
     modal.showModal();
 }
 
@@ -118,6 +126,9 @@ function configurarModal() {
     const cerrar = modal.querySelector(".modal-cerrar");
     cerrar.addEventListener("click", () => {
         modal.close();
+    });
+    modal.addEventListener("close", () => {
+        ultimaTarjetaActiva?.focus();
     });
     modal.addEventListener("click", evento => {
         if (evento.target === modal) {

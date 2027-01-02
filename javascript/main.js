@@ -61,7 +61,7 @@ function configurarControlPrivacidad() {
     const togglePassword = document.getElementById("toggle-password");
     const iconoOjo = document.getElementById("icono-ojo");
 
-    togglePassword.addEventListener("click", () => {
+    if (togglePassword && iconoOjo) togglePassword.addEventListener("click", () => {
         const mostrar = inputClave.type === "password";
 
         inputClave.type = mostrar ? "text" : "password";
@@ -87,7 +87,7 @@ function configurarControlPrivacidad() {
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
                 <circle cx="12" cy="12" r="3"/>
                 `;
-    }); 
+    });
 
     botonPublico.addEventListener("click", () => {
         cambiarModo(CONFIG.modos.PUBLICA);

@@ -106,8 +106,8 @@ function crearImagen(imagen) {
 
     contenedor.append(img, informacion);
 
-    contenedor.addEventListener("click", evento => {
-        evento.stopPropagation();
+    const alternarInformacion = evento => {
+        evento?.stopPropagation?.();
 
         const estabaFija = contenedor.classList.contains("info-fija");
 
@@ -116,6 +116,14 @@ function crearImagen(imagen) {
 
         if (!estabaFija) {
             contenedor.classList.add("info-fija");
+        }
+    };
+
+    contenedor.addEventListener("click", alternarInformacion);
+    contenedor.addEventListener("keydown", evento => {
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            alternarInformacion(evento);
         }
     });
 

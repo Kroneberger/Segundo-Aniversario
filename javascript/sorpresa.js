@@ -20,6 +20,7 @@ const imagenSorpresa = document.getElementById("sorpresa-imagen");
 ========================================== */
 
 let ultimaSorpresa = -1;
+let temporizadorFrase = null;
 
 
 /* ==========================================
@@ -114,10 +115,9 @@ function mostrarSorpresa() {
 
     // Mostrar sorpresa
 
-    setTimeout(() => {
-
+    clearTimeout(temporizadorFrase);
+    temporizadorFrase = setTimeout(() => {
         contenedorFrase.classList.add("frase-visible");
-
     }, 350);
 
 }
